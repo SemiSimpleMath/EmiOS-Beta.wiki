@@ -20,6 +20,7 @@
 - [architecture 07 TOOLS](architecture-07_TOOLS)
 - [architecture 08 KG CHAT PIPELINE](architecture-08_KG_CHAT_PIPELINE)
 - [architecture 09 KG PIPELINE](architecture-09_KG_PIPELINE)
+- [architecture 10 SERVICE MANAGERS](architecture-10_SERVICE_MANAGERS)
 - [architecture 11 WIKI GENERATOR](architecture-11_WIKI_GENERATOR)
 - [architecture 12 ENTITY CARDS](architecture-12_ENTITY_CARDS)
 - [architecture 13 KG INVESTIGATION MUTATION](architecture-13_KG_INVESTIGATION_MUTATION)
