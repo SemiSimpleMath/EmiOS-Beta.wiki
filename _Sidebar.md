@@ -24,6 +24,7 @@
 - [architecture 12 ENTITY CARDS](architecture-12_ENTITY_CARDS)
 - [architecture 13 KG INVESTIGATION MUTATION](architecture-13_KG_INVESTIGATION_MUTATION)
 - [architecture 14 PODS](architecture-14_PODS)
+- [architecture 14b PODS MEDIA LIFECYCLE](architecture-14b_PODS_MEDIA_LIFECYCLE)
 - [architecture 15 EMI TEAM AND SCOPE](architecture-15_EMI_TEAM_AND_SCOPE)
 - [architecture 16 BELIEF ENGINE](architecture-16_BELIEF_ENGINE)
 - [architecture 17 SERVICE LAYER](architecture-17_SERVICE_LAYER)
