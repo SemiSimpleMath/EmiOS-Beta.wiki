@@ -18,7 +18,6 @@
 - [architecture 05 DAYFLOW](architecture-05_DAYFLOW)
 - [architecture 06 PIPELINES AND ROUTINES](architecture-06_PIPELINES_AND_ROUTINES)
 - [architecture 07 TOOLS](architecture-07_TOOLS)
-- [architecture 08 KG CHAT PIPELINE](architecture-08_KG_CHAT_PIPELINE)
 - [architecture 09 KG PIPELINE](architecture-09_KG_PIPELINE)
 - [architecture 10 SERVICE MANAGERS](architecture-10_SERVICE_MANAGERS)
 - [architecture 11 WIKI GENERATOR](architecture-11_WIKI_GENERATOR)

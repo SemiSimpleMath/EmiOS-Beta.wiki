@@ -24,8 +24,7 @@ If you are new, start at **[Welcome](welcome-WELCOME)** and read in order.
 | 05 | [Dayflow](architecture-05_DAYFLOW) | Autonomous daily workflow engine |
 | 06 | [Pipelines & Routines](architecture-06_PIPELINES_AND_ROUTINES) | Step-based pipelines + scheduled routine system |
 | 07 | [Tools](architecture-07_TOOLS) | Tool contract, registry, scope filtering |
-| 08 | [KG Chat Pipeline (legacy)](architecture-08_KG_CHAT_PIPELINE) | Historical reference; superseded by 09 |
-| 09 | [KG Pipeline (current)](architecture-09_KG_PIPELINE) | Bucket-per-stage chat → KG ingest |
+| 09 | [KG Pipeline](architecture-09_KG_PIPELINE) | Bucket-per-stage chat → KG ingest |
 | 10 | [Service Managers](architecture-10_SERVICE_MANAGERS) | RoutineManager, BackgroundTaskManager, TicketManager, AFKMonitor, etc. — non-agent services |
 | 11 | [Wiki Generator](architecture-11_WIKI_GENERATOR) | KG → markdown vault, nightly refresh, critic |
 | 12 | [Entity Cards](architecture-12_ENTITY_CARDS) | Per-entity profile cards (model, generator, editor, admin) |
