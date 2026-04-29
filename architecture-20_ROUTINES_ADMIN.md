@@ -4,7 +4,7 @@
 
 A web UI for inspecting and managing every scheduled routine in `configs/routines.json`. Renders four views (hour-by-hour timeline, interval grid, weekly grid, full table), supports inline edits (toggle enabled, change time / day / interval), and runs routines on demand. Edits write back to `configs/routines.json` atomically; the **RoutineManager** re-reads the file on every refresh tick (~60s), so changes apply at the next tick without a restart.
 
-This is a thin admin page on top of the routine system documented in [06_PIPELINES_AND_ROUTINES.md](architecture/06_PIPELINES_AND_ROUTINES). Read that first if you want the underlying scheduler model.
+This is a thin admin page on top of the routine system documented in [06_PIPELINES_AND_ROUTINES.md](architecture-06_PIPELINES_AND_ROUTINES). Read that first if you want the underlying scheduler model.
 
 ## File layout
 
@@ -168,9 +168,9 @@ Add a `POST /api/routines/bulk_toggle` endpoint that takes a list of ids and an 
 
 ## Cross-references
 
-- [06_PIPELINES_AND_ROUTINES.md](architecture/06_PIPELINES_AND_ROUTINES) — the underlying scheduler, runner types, scheduling policies, guards
-- [02_MANAGERS.md](architecture/02_MANAGERS) — RoutineManager itself
-- The recipe [Add a routine](recipes/ADD_A_ROUTINE) — picking runner + policy + guard
+- [06_PIPELINES_AND_ROUTINES.md](architecture-06_PIPELINES_AND_ROUTINES) — the underlying scheduler, runner types, scheduling policies, guards
+- [02_MANAGERS.md](architecture-02_MANAGERS) — RoutineManager itself
+- The recipe [Add a routine](recipes-ADD_A_ROUTINE) — picking runner + policy + guard
 
 ---
 _Source: [`docs/architecture/20_ROUTINES_ADMIN.md`](https://github.com/SemiSimpleMath/EmiOS-Beta/blob/release-v0.1/docs/architecture/20_ROUTINES_ADMIN.md) in the main repo. Manual edits to this wiki page are overwritten by the next sync._

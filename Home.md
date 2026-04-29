@@ -2,47 +2,47 @@
 
 A local-first personal AI assistant. Flask + SQLite + ChromaDB, multi-agent orchestration, knowledge-graph memory, multi-transport (UI / SMS / Slack / Telegram).
 
-If you are new, start at **[Welcome](welcome/WELCOME)** and read in order.
+If you are new, start at **[Welcome](welcome-WELCOME)** and read in order.
 
 ## Welcome (read first if new)
 
 | Page | What it gives you |
 |------|--------------------|
-| [Welcome](welcome/WELCOME) | Why EmiOS exists, dev setup, recommended read order |
-| [Mental Model](welcome/MENTAL_MODEL) | Plain-English: what's a Manager / Agent / Planner / Room / Scope / Tool |
+| [Welcome](welcome-WELCOME) | Why EmiOS exists, dev setup, recommended read order |
+| [Mental Model](welcome-MENTAL_MODEL) | Plain-English: what's a Manager / Agent / Planner / Room / Scope / Tool |
 | [Glossary](GLOSSARY) | A–Z definitions of every term used in the codebase |
 
 ## Architecture (deep dives, in dependency order)
 
 | # | Page | Subject |
 |---|------|---------|
-| 00 | [Overview](architecture/00_OVERVIEW) | The layered stack from transport to service |
-| 01 | [Agents](architecture/01_AGENTS) | LLM decision units; config + prompts + form |
-| 02 | [Managers](architecture/02_MANAGERS) | MultiAgentManager / RoomManager / infrastructure managers |
-| 03 | [Rooms](architecture/03_ROOMS) | Scoped conversation channels and the room contract |
-| 04 | [Control Nodes](architecture/04_CONTROL_NODES) | Deterministic state machines in the agent loop |
-| 05 | [Dayflow](architecture/05_DAYFLOW) | Autonomous daily workflow engine |
-| 06 | [Pipelines & Routines](architecture/06_PIPELINES_AND_ROUTINES) | Step-based pipelines + scheduled routine system |
-| 07 | [Tools](architecture/07_TOOLS) | Tool contract, registry, scope filtering |
-| 08 | [KG Chat Pipeline (legacy)](architecture/08_KG_CHAT_PIPELINE) | Historical reference; superseded by 09 |
-| 09 | [KG Pipeline (current)](architecture/09_KG_PIPELINE) | Bucket-per-stage chat → KG ingest |
-| 11 | [Wiki Generator](architecture/11_WIKI_GENERATOR) | KG → markdown vault, nightly refresh, critic |
-| 12 | [Entity Cards](architecture/12_ENTITY_CARDS) | Per-entity profile cards (model, generator, editor, admin) |
-| 13 | [KG Investigation + Mutation](architecture/13_KG_INVESTIGATION_MUTATION) | Self-healing loop: findings → investigator → mutator |
-| 14 | [Pods (datapod) System](architecture/14_PODS) | URI-addressable content units, the gut, classifier |
-| 15 | [emi_team + Scope](architecture/15_EMI_TEAM_AND_SCOPE) | The general-worker manager pattern + permission model |
-| 20 | [Routines Admin UI](architecture/20_ROUTINES_ADMIN) | The /routines page that manages the schedule |
+| 00 | [Overview](architecture-00_OVERVIEW) | The layered stack from transport to service |
+| 01 | [Agents](architecture-01_AGENTS) | LLM decision units; config + prompts + form |
+| 02 | [Managers](architecture-02_MANAGERS) | MultiAgentManager / RoomManager / infrastructure managers |
+| 03 | [Rooms](architecture-03_ROOMS) | Scoped conversation channels and the room contract |
+| 04 | [Control Nodes](architecture-04_CONTROL_NODES) | Deterministic state machines in the agent loop |
+| 05 | [Dayflow](architecture-05_DAYFLOW) | Autonomous daily workflow engine |
+| 06 | [Pipelines & Routines](architecture-06_PIPELINES_AND_ROUTINES) | Step-based pipelines + scheduled routine system |
+| 07 | [Tools](architecture-07_TOOLS) | Tool contract, registry, scope filtering |
+| 08 | [KG Chat Pipeline (legacy)](architecture-08_KG_CHAT_PIPELINE) | Historical reference; superseded by 09 |
+| 09 | [KG Pipeline (current)](architecture-09_KG_PIPELINE) | Bucket-per-stage chat → KG ingest |
+| 11 | [Wiki Generator](architecture-11_WIKI_GENERATOR) | KG → markdown vault, nightly refresh, critic |
+| 12 | [Entity Cards](architecture-12_ENTITY_CARDS) | Per-entity profile cards (model, generator, editor, admin) |
+| 13 | [KG Investigation + Mutation](architecture-13_KG_INVESTIGATION_MUTATION) | Self-healing loop: findings → investigator → mutator |
+| 14 | [Pods (datapod) System](architecture-14_PODS) | URI-addressable content units, the gut, classifier |
+| 15 | [emi_team + Scope](architecture-15_EMI_TEAM_AND_SCOPE) | The general-worker manager pattern + permission model |
+| 20 | [Routines Admin UI](architecture-20_ROUTINES_ADMIN) | The /routines page that manages the schedule |
 
 ## Recipes (how to add things)
 
 | Page | What it walks you through |
 |------|---------------------------|
-| [Add an agent](recipes/ADD_AN_AGENT) | Directory layout, config, prompts, form |
-| [Add a tool](recipes/ADD_A_TOOL) | BaseTool, tool_contract.json, registration |
-| [Add a manager](recipes/ADD_A_MANAGER) | Either fresh or derived from emi_team |
-| [Add a pipeline](recipes/ADD_A_PIPELINE) | PipelineStep, runner, scope, routine wiring |
-| [Add a routine](recipes/ADD_A_ROUTINE) | Pick a runner type and a policy, wire to configs/routines.json |
-| [Add a room](recipes/ADD_A_ROOM) | Room contract, identity, policy, transport routing |
+| [Add an agent](recipes-ADD_AN_AGENT) | Directory layout, config, prompts, form |
+| [Add a tool](recipes-ADD_A_TOOL) | BaseTool, tool_contract.json, registration |
+| [Add a manager](recipes-ADD_A_MANAGER) | Either fresh or derived from emi_team |
+| [Add a pipeline](recipes-ADD_A_PIPELINE) | PipelineStep, runner, scope, routine wiring |
+| [Add a routine](recipes-ADD_A_ROUTINE) | Pick a runner type and a policy, wire to configs/routines.json |
+| [Add a room](recipes-ADD_A_ROOM) | Room contract, identity, policy, transport routing |
 
 ## Reference
 

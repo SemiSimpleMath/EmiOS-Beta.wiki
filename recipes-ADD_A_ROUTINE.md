@@ -2,9 +2,9 @@
 
 A routine is a *schedule* for executing some piece of work. It tells the **RoutineManager** when to fire and what runner type handles the execution.
 
-Routines live in `configs/routines.json`. You can edit the file directly OR use the `/routines` admin UI ([20_ROUTINES_ADMIN.md](architecture/20_ROUTINES_ADMIN)) — both approaches write the same file.
+Routines live in `configs/routines.json`. You can edit the file directly OR use the `/routines` admin UI ([20_ROUTINES_ADMIN.md](architecture-20_ROUTINES_ADMIN)) — both approaches write the same file.
 
-Read [06_PIPELINES_AND_ROUTINES.md](architecture/06_PIPELINES_AND_ROUTINES) for the framework.
+Read [06_PIPELINES_AND_ROUTINES.md](architecture-06_PIPELINES_AND_ROUTINES) for the framework.
 
 ## Pick a runner type
 
@@ -16,7 +16,7 @@ Five options:
 | `task` | The work is a task spec — declarative playbook with steps. Optionally pre-compiled to JSON. |
 | `job` | A multi-task orchestration with dependencies. Less common. |
 | `function` | A plain Python function registered in `routine_manager/routine_functions.py::ROUTINE_FUNCTION_REGISTRY`. |
-| `pipeline` | A multi-step pipeline ([Add a pipeline](recipes/ADD_A_PIPELINE)). |
+| `pipeline` | A multi-step pipeline ([Add a pipeline](recipes-ADD_A_PIPELINE)). |
 
 Most new routines are either `tool`, `function`, or `pipeline`. `task` is for compiled morning-routine-style flows.
 
@@ -137,9 +137,9 @@ get_routine_manager().run_routine_now('my_thing')
 
 ## See also
 
-- [06_PIPELINES_AND_ROUTINES.md](architecture/06_PIPELINES_AND_ROUTINES) — runner types, scheduling policies, guards
-- [20_ROUTINES_ADMIN.md](architecture/20_ROUTINES_ADMIN) — the `/routines` admin UI
-- [Add a pipeline](recipes/ADD_A_PIPELINE) — for the pipeline runner case
+- [06_PIPELINES_AND_ROUTINES.md](architecture-06_PIPELINES_AND_ROUTINES) — runner types, scheduling policies, guards
+- [20_ROUTINES_ADMIN.md](architecture-20_ROUTINES_ADMIN) — the `/routines` admin UI
+- [Add a pipeline](recipes-ADD_A_PIPELINE) — for the pipeline runner case
 
 ---
 _Source: [`docs/recipes/ADD_A_ROUTINE.md`](https://github.com/SemiSimpleMath/EmiOS-Beta/blob/release-v0.1/docs/recipes/ADD_A_ROUTINE.md) in the main repo. Manual edits to this wiki page are overwritten by the next sync._

@@ -25,32 +25,32 @@ Service Layer (ServiceLocator/DI, EventHub, Blackboard, ResourceManager)
 ### Agents
 LLM-powered decision units. Each agent has a `config.yaml`, Jinja2 prompt templates (`system.j2`, `user.j2`), and an optional Pydantic `agent_form.py` for structured output. Agents don't directly execute actions — they produce decisions that control nodes and tools act on.
 
-See: [01_AGENTS.md](architecture/01_AGENTS)
+See: [01_AGENTS.md](architecture-01_AGENTS)
 
 ### Managers
 Orchestrators that run agent loops. `MultiAgentManager` is the base; `RoomManager` extends it with deterministic routing via `state_map`. Other managers handle infrastructure: `BackgroundTaskManager` (daemon threads), `RoutineManager` (scheduled jobs), `TicketManager` (state-machine CRUD).
 
-See: [02_MANAGERS.md](architecture/02_MANAGERS)
+See: [02_MANAGERS.md](architecture-02_MANAGERS)
 
 ### Rooms
 Scoped conversation channels. Each room defines identity, conversation rules, safety constraints, permissions, and policy. The `master_room` is the primary UI with full authority (level 99) and dayflow delegation. Other rooms (Telegram, Slack, SMS) have limited capabilities.
 
-See: [03_ROOMS.md](architecture/03_ROOMS)
+See: [03_ROOMS.md](architecture-03_ROOMS)
 
 ### Control Nodes
 Deterministic (non-LLM) state machines in the agent loop. They handle routing decisions, tool dispatch, data normalization, and exit logic. `ToolCaller` is the canonical dispatcher for tools and agent-to-agent calls.
 
-See: [04_CONTROL_NODES.md](architecture/04_CONTROL_NODES)
+See: [04_CONTROL_NODES.md](architecture-04_CONTROL_NODES)
 
 ### Dayflow Orchestrator
 An autonomous daily workflow engine that ingests tickets, calendar events, emails, and cross-room chat. It maintains persistent lifecycle state for all items and coordinates multi-agent decision-making to triage, plan, and dispatch actions.
 
-See: [05_DAYFLOW.md](architecture/05_DAYFLOW)
+See: [05_DAYFLOW.md](architecture-05_DAYFLOW)
 
 ### Pipelines
 Sequential step-based execution frameworks for background data processing. Used for daily insights, KG ingestion, entity cards, belief engine, and weekly synthesis.
 
-See: [06_PIPELINES_AND_ROUTINES.md](architecture/06_PIPELINES_AND_ROUTINES)
+See: [06_PIPELINES_AND_ROUTINES.md](architecture-06_PIPELINES_AND_ROUTINES)
 
 ## Key Coordination Mechanisms
 

@@ -1,6 +1,6 @@
 # Recipe: Add a new tool
 
-Tools are executable capabilities that agents invoke through `tool_caller`. Read [07_TOOLS.md](architecture/07_TOOLS) for the contract.
+Tools are executable capabilities that agents invoke through `tool_caller`. Read [07_TOOLS.md](architecture-07_TOOLS) for the contract.
 
 ## Two-directory layout
 
@@ -196,8 +196,8 @@ print(tool.execute(msg))
 
 ## See also
 
-- [07_TOOLS.md](architecture/07_TOOLS) — the tool contract, registry, scope filtering
-- [Add an agent](recipes/ADD_AN_AGENT) — the agents that will call your tool
+- [07_TOOLS.md](architecture-07_TOOLS) — the tool contract, registry, scope filtering
+- [Add an agent](recipes-ADD_AN_AGENT) — the agents that will call your tool
 
 ---
 _Source: [`docs/recipes/ADD_A_TOOL.md`](https://github.com/SemiSimpleMath/EmiOS-Beta/blob/release-v0.1/docs/recipes/ADD_A_TOOL.md) in the main repo. Manual edits to this wiki page are overwritten by the next sync._

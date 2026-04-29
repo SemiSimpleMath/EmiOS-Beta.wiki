@@ -2,7 +2,7 @@
 
 You want a new LLM-driven decision unit. This walks through what you create, where it goes, and how it gets discovered.
 
-Read [01_AGENTS.md](architecture/01_AGENTS) first if you don't already know the agent contract.
+Read [01_AGENTS.md](architecture-01_AGENTS) first if you don't already know the agent contract.
 
 ## Decide where it lives
 
@@ -166,9 +166,9 @@ For an end-to-end test, point a small standalone script at your agent — invoke
 
 ## See also
 
-- [01_AGENTS.md](architecture/01_AGENTS) — the full agent contract
-- [Add a manager](recipes/ADD_A_MANAGER) — wiring agents into a manager flow
-- [Add a tool](recipes/ADD_A_TOOL) — agents emit `action`; tools are what get called
+- [01_AGENTS.md](architecture-01_AGENTS) — the full agent contract
+- [Add a manager](recipes-ADD_A_MANAGER) — wiring agents into a manager flow
+- [Add a tool](recipes-ADD_A_TOOL) — agents emit `action`; tools are what get called
 
 ---
 _Source: [`docs/recipes/ADD_AN_AGENT.md`](https://github.com/SemiSimpleMath/EmiOS-Beta/blob/release-v0.1/docs/recipes/ADD_AN_AGENT.md) in the main repo. Manual edits to this wiki page are overwritten by the next sync._

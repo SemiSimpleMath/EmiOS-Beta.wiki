@@ -38,7 +38,7 @@ Managers are orchestrators that coordinate agents, background tasks, and system 
 - Thread-safe state persistence to `resource_routine_status.json`
 - Fixed-capacity worker thread pool (`max_workers` config)
 
-See: [06_PIPELINES_AND_ROUTINES.md](architecture/06_PIPELINES_AND_ROUTINES)
+See: [06_PIPELINES_AND_ROUTINES.md](architecture-06_PIPELINES_AND_ROUTINES)
 
 **TicketManager** (`ticket_manager/`)
 - Type-agnostic CRUD with state machine

@@ -23,9 +23,9 @@ If you understand those five pieces, you understand EmiOS at the architectural l
 ## Recommended read order
 
 1. **You are here.** Finish this page.
-2. **[Mental Model](welcome/MENTAL_MODEL)** — plain-English definitions of Manager, Agent, Planner, Room, Scope, Tool. Read this **before** any architecture doc.
+2. **[Mental Model](welcome-MENTAL_MODEL)** — plain-English definitions of Manager, Agent, Planner, Room, Scope, Tool. Read this **before** any architecture doc.
 3. **[Glossary](GLOSSARY)** — keep open in a tab. Refer when a term you don't recognize appears.
-4. **[00_OVERVIEW](architecture/00_OVERVIEW)** — the layered stack diagram.
+4. **[00_OVERVIEW](architecture-00_OVERVIEW)** — the layered stack diagram.
 5. Then go subsystem-by-subsystem in dependency order: 01_AGENTS → 02_MANAGERS → 04_CONTROL_NODES → 03_ROOMS → 07_TOOLS → 06_PIPELINES_AND_ROUTINES → 09_KG_PIPELINE → the rest.
 6. When you have a concrete task, jump to the relevant **[Recipes](Home#recipes-how-to-add-things)** page.
 
@@ -103,7 +103,7 @@ When a page in the chat UI feels wrong, find the room → find the manager → f
 
 When a scheduled routine fails, open `/debug/runtime/concurrency` (the runtime monitor), then `/routines` (the schedule view) to see last-run / last-error per routine.
 
-When a KG fact looks wrong, open the **KG Visualizer** from the "My Life" menu, find the node, drill back to the source window via `node → proposal → evidence → unified_log_id`. See [09_KG_PIPELINE](architecture/09_KG_PIPELINE) for the chain.
+When a KG fact looks wrong, open the **KG Visualizer** from the "My Life" menu, find the node, drill back to the source window via `node → proposal → evidence → unified_log_id`. See [09_KG_PIPELINE](architecture-09_KG_PIPELINE) for the chain.
 
 ---
 
@@ -121,12 +121,12 @@ These are not aspirational — the user enforces them in code review and will ro
 
 ## When you are ready to ship something
 
-- Adding an agent? → [recipes/ADD_AN_AGENT.md](recipes/ADD_AN_AGENT)
-- Adding a tool? → [recipes/ADD_A_TOOL.md](recipes/ADD_A_TOOL)
-- Adding a manager? → [recipes/ADD_A_MANAGER.md](recipes/ADD_A_MANAGER)
-- Adding a pipeline? → [recipes/ADD_A_PIPELINE.md](recipes/ADD_A_PIPELINE)
-- Adding a routine? → [recipes/ADD_A_ROUTINE.md](recipes/ADD_A_ROUTINE)
-- Adding a room? → [recipes/ADD_A_ROOM.md](recipes/ADD_A_ROOM)
+- Adding an agent? → [recipes/ADD_AN_AGENT.md](recipes-ADD_AN_AGENT)
+- Adding a tool? → [recipes/ADD_A_TOOL.md](recipes-ADD_A_TOOL)
+- Adding a manager? → [recipes/ADD_A_MANAGER.md](recipes-ADD_A_MANAGER)
+- Adding a pipeline? → [recipes/ADD_A_PIPELINE.md](recipes-ADD_A_PIPELINE)
+- Adding a routine? → [recipes/ADD_A_ROUTINE.md](recipes-ADD_A_ROUTINE)
+- Adding a room? → [recipes/ADD_A_ROOM.md](recipes-ADD_A_ROOM)
 
 Welcome aboard.
 

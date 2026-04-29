@@ -2,7 +2,7 @@
 
 ## Why this page exists
 
-`emi_team_manager` is the prototype that almost every general-purpose worker manager in EmiOS is shaped from: planner-driven, tool-calling, with a critic and a periodic summarizer wrapped around it. Specialized managers (`kg_investigation_manager`, `kg_mutation_manager`, `devices_manager`, `entertainment_manager`, ...) reuse `emi_team`'s `delegator` and `summary` agents and swap in their own `planner` and `final_answer`. Read this page **before** [02_MANAGERS.md](architecture/02_MANAGERS) — once you see how derived managers compose, the rest of the manager docs are a list of variations on this one shape.
+`emi_team_manager` is the prototype that almost every general-purpose worker manager in EmiOS is shaped from: planner-driven, tool-calling, with a critic and a periodic summarizer wrapped around it. Specialized managers (`kg_investigation_manager`, `kg_mutation_manager`, `devices_manager`, `entertainment_manager`, ...) reuse `emi_team`'s `delegator` and `summary` agents and swap in their own `planner` and `final_answer`. Read this page **before** [02_MANAGERS.md](architecture-02_MANAGERS) — once you see how derived managers compose, the rest of the manager docs are a list of variations on this one shape.
 
 The second half of this page covers `ScopeContext`, the permission envelope every Message carries through the manager runtime. Scope is the load-bearing rule that keeps a "read-only investigator" from accidentally mutating the KG. The non-obvious rule — and the one that bites callers — is that a manager's `scope_contract` can only **narrow** what came in on the inbound Message; it cannot widen.
 
@@ -49,7 +49,7 @@ Per-agent roles:
 | `emi_team::summary` | `Agent` | Periodic compression of execution history. Triggered by `summary_pre_node` on cadence (`cadence_every_actions`, `min_messages`, or large tool-result hits). Outputs `summary_pairs` keyed by `history_id`, plus hide/unhide/pin/delete lists. Never invents facts; never summarizes the latest tool result. `gpt-5-mini`. |
 | `emi_team::final_answer` | `Agent` | Terminal compiler. Produces the structured report that the manager returns to the caller via `manager_exit_node`. `action_required: false` — no tool call expected. `gpt-5-mini`. |
 
-The control nodes between the agents (`tool_caller`, `tool_result_handler`, `tool_return_router`, `critic_pre_node`, `critic_post_node`, `summary_pre_node`, `summary_post_node`, `manager_exit_node`, `graceful_exit_control_node`) are deterministic — they don't call LLMs. See [04_CONTROL_NODES.md](architecture/04_CONTROL_NODES).
+The control nodes between the agents (`tool_caller`, `tool_result_handler`, `tool_return_router`, `critic_pre_node`, `critic_post_node`, `summary_pre_node`, `summary_post_node`, `manager_exit_node`, `graceful_exit_control_node`) are deterministic — they don't call LLMs. See [04_CONTROL_NODES.md](architecture-04_CONTROL_NODES).
 
 Manager file: `app/assistant/multi_agents/emi_team_manager/config.yaml`.
 Agent dir:    `app/assistant/agents/emi_team/{delegator,planner,critic,summary,final_answer}/`.
@@ -310,7 +310,7 @@ System-initiated background work (pipelines, routines, the finding executor) typ
 
 Pipelines that need a deliberately small resource surface (e.g. `kg_chat_pipeline`) ship a `scope.json` next to the pipeline that names exactly the resources they need; `build_pipeline_scope_context` overlays it on the system scope (`scope_policy.py:66-85`).
 
-The context injector reads these lists when resolving `resource_*` context items in agent configs — see [01_AGENTS.md](architecture/01_AGENTS).
+The context injector reads these lists when resolving `resource_*` context items in agent configs — see [01_AGENTS.md](architecture-01_AGENTS).
 
 ---
 
@@ -318,7 +318,7 @@ The context injector reads these lists when resolving `resource_*` context items
 
 `ToolScopeService` (`app/assistant/manager_runtime/services/tool_scope_service.py`) is what consumes the `task_allowed_tools` / `task_except_tools` / `visible_tools` keys that `ScopeAdapter._project_scope_to_runtime_data` puts on `message.data` (`scope_adapter.py:515-584`). It then applies the manager's `tool_visibility` config (`always_show`, `use_narrower`, `hidden_tools`) and, if a compiled task step pinned exact tools, bypasses everything else.
 
-End-to-end tool resolution order is covered in [07_TOOLS.md](architecture/07_TOOLS#tool-visibility-and-narrowing). The relevant point for this page: **scope is the upstream gate, visibility is the downstream filter.** Scope decides what the manager *may* call; visibility decides what its planner *sees*.
+End-to-end tool resolution order is covered in [07_TOOLS.md](architecture-07_TOOLS#tool-visibility-and-narrowing). The relevant point for this page: **scope is the upstream gate, visibility is the downstream filter.** Scope decides what the manager *may* call; visibility decides what its planner *sees*.
 
 ---
 

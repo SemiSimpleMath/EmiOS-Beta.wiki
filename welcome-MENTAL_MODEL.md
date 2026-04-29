@@ -25,7 +25,7 @@ There are three classes (in `agent_classes/`):
 - **`Planner`** — decision that includes a multi-step plan (used for compiled tasks).
 - **`MultiToolAgent`** — variant that can express a small DAG of tool calls.
 
-Agents live one-per-directory under `app/assistant/agents/`. See **[01_AGENTS.md](architecture/01_AGENTS)**.
+Agents live one-per-directory under `app/assistant/agents/`. See **[01_AGENTS.md](architecture-01_AGENTS)**.
 
 ---
 
@@ -40,7 +40,7 @@ Two base classes:
 - **`MultiAgentManager`** — base class. Has a state map of agent → next-agent transitions, plus role bindings, event handlers, tool scope.
 - **`RoomManager`** — extends MultiAgentManager with deterministic routing (`state_map[last_agent]` lookup) and a max-cycle limit. The default for room-driven flows.
 
-Specialized managers (`emi_team_manager`, `kg_investigation_manager`, `kg_mutation_manager`, `devices_manager`, etc.) are built on top of these by editing the YAML config and supplying domain-specific agents. See **[02_MANAGERS.md](architecture/02_MANAGERS)** and **[15_EMI_TEAM_AND_SCOPE.md](architecture/15_EMI_TEAM_AND_SCOPE)**.
+Specialized managers (`emi_team_manager`, `kg_investigation_manager`, `kg_mutation_manager`, `devices_manager`, etc.) are built on top of these by editing the YAML config and supplying domain-specific agents. See **[02_MANAGERS.md](architecture-02_MANAGERS)** and **[15_EMI_TEAM_AND_SCOPE.md](architecture-15_EMI_TEAM_AND_SCOPE)**.
 
 ---
 
@@ -66,7 +66,7 @@ Examples:
 - `tool_result_handler` — pushes the tool result back to the calling agent.
 - `final_answer_node` — flips the exit flag.
 
-When you want to express "do X if condition Y" without burning an LLM call, write a control node. See **[04_CONTROL_NODES.md](architecture/04_CONTROL_NODES)**.
+When you want to express "do X if condition Y" without burning an LLM call, write a control node. See **[04_CONTROL_NODES.md](architecture-04_CONTROL_NODES)**.
 
 ---
 
@@ -81,7 +81,7 @@ Each tool extends `BaseTool` and implements `execute(tool_message) -> ToolResult
 
 Tools are invoked by `tool_caller`, never by agents directly. Agents *output* an `action` and `action_input`; the loop dispatches.
 
-See **[07_TOOLS.md](architecture/07_TOOLS)**.
+See **[07_TOOLS.md](architecture-07_TOOLS)**.
 
 ---
 
@@ -99,7 +99,7 @@ Each room (`master_room`, `jamie`, `slack/<channel>`, `telegram/<chat>`, `dayflo
 
 The `master_room` has authority level 99 (full access). Other rooms are narrower. The room's `policy.json` decides which manager handles its inbound messages.
 
-Rooms are how EmiOS keeps a Slack conversation from accidentally seeing the user's private context, and how it knows the right "voice" to use per surface. See **[03_ROOMS.md](architecture/03_ROOMS)**.
+Rooms are how EmiOS keeps a Slack conversation from accidentally seeing the user's private context, and how it knows the right "voice" to use per surface. See **[03_ROOMS.md](architecture-03_ROOMS)**.
 
 ---
 
@@ -114,7 +114,7 @@ Rooms are how EmiOS keeps a Slack conversation from accidentally seeing the user
 - `allowed_global_resources` (in `ScopeResourcePolicy`) — what resource files this scope can read
 - `write_kg`, `write_unified_log`, etc. (in `ScopeWritePolicy`) — what side-effects are permitted
 
-**The narrowing-only rule**: a manager's `scope_contract` can only narrow inbound permissions, never widen them. So if you want a manager that needs to write to the KG, the *caller* must pass a Message whose scope already grants `write_kg=True`. See **[15_EMI_TEAM_AND_SCOPE.md](architecture/15_EMI_TEAM_AND_SCOPE)** for the worked example.
+**The narrowing-only rule**: a manager's `scope_contract` can only narrow inbound permissions, never widen them. So if you want a manager that needs to write to the KG, the *caller* must pass a Message whose scope already grants `write_kg=True`. See **[15_EMI_TEAM_AND_SCOPE.md](architecture-15_EMI_TEAM_AND_SCOPE)** for the worked example.
 
 ---
 
@@ -151,23 +151,23 @@ That's the entire skeleton. Every other manager (kg_mutation_manager, dayflow_or
 
 - **`Agent` (Python class) vs "the agent" (a directory under `agents/`).** The class lives in `agent_classes/Agent.py`. An "agent" in everyday speech is a *config* (yaml + prompts + form) that gets instantiated *with* the class.
 
-- **`emi_team_manager` is a manager, not a team of human-named agents.** It's a general-purpose worker shaped delegator → planner → tool_caller → critic → summary. Specialized managers reuse its delegator + summary while swapping in their own planner + final_answer. See **[15_EMI_TEAM_AND_SCOPE.md](architecture/15_EMI_TEAM_AND_SCOPE)**.
+- **`emi_team_manager` is a manager, not a team of human-named agents.** It's a general-purpose worker shaped delegator → planner → tool_caller → critic → summary. Specialized managers reuse its delegator + summary while swapping in their own planner + final_answer. See **[15_EMI_TEAM_AND_SCOPE.md](architecture-15_EMI_TEAM_AND_SCOPE)**.
 
-- **Pipelines vs Routines.** A *pipeline* is sequential step-based code that runs once when invoked. A *routine* is the *schedule* that decides when to invoke a pipeline (or a tool, task, function, job). Pipelines live in `app/assistant/pipelines/`; routines live in `configs/routines.json`. See **[06_PIPELINES_AND_ROUTINES.md](architecture/06_PIPELINES_AND_ROUTINES)**.
+- **Pipelines vs Routines.** A *pipeline* is sequential step-based code that runs once when invoked. A *routine* is the *schedule* that decides when to invoke a pipeline (or a tool, task, function, job). Pipelines live in `app/assistant/pipelines/`; routines live in `configs/routines.json`. See **[06_PIPELINES_AND_ROUTINES.md](architecture-06_PIPELINES_AND_ROUTINES)**.
 
-- **Wiki vs Entity Cards.** Both surface KG knowledge per-entity, but they're different artifacts. The **wiki** is markdown files in a vault (`<your-home>/EmiWiki`) — long-form, narrative, browseable. **Entity cards** are rows in the `entity_cards` SQLite table — short, structured, edited inline in the UI. They are produced by separate pipelines but share the same KG source. See **[11_WIKI_GENERATOR.md](architecture/11_WIKI_GENERATOR)** and **[12_ENTITY_CARDS.md](architecture/12_ENTITY_CARDS)**.
+- **Wiki vs Entity Cards.** Both surface KG knowledge per-entity, but they're different artifacts. The **wiki** is markdown files in a vault (`<your-home>/EmiWiki`) — long-form, narrative, browseable. **Entity cards** are rows in the `entity_cards` SQLite table — short, structured, edited inline in the UI. They are produced by separate pipelines but share the same KG source. See **[11_WIKI_GENERATOR.md](architecture-11_WIKI_GENERATOR)** and **[12_ENTITY_CARDS.md](architecture-12_ENTITY_CARDS)**.
 
 - **The Knowledge Graph is a SQLite + ChromaDB pair.** Structural facts (nodes, edges, taxonomy) live in SQLite tables (`kg_node_metadata`, `kg_edge_metadata`, etc.). Semantic embeddings (for similarity search) live in ChromaDB. Code refers to "the KG" as one thing — but under the hood it's two stores kept in sync.
 
 - **Blackboard ≠ Global Blackboard.** The per-invocation **Blackboard** is a scoped state stack that one manager invocation owns; it disappears when the manager exits. The **Global Blackboard** (`DI.global_blackboard`) is a process-wide message log that survives across invocations.
 
-- **Pods are not pages.** A *pod* (named "datapod" in code) is a URI-addressable unit of content (e.g., `datapod://unified_log/<id>`) — a way for agents to pass references instead of full text. A wiki *page* is a markdown file. Don't conflate. See **[14_PODS.md](architecture/14_PODS)**.
+- **Pods are not pages.** A *pod* (named "datapod" in code) is a URI-addressable unit of content (e.g., `datapod://unified_log/<id>`) — a way for agents to pass references instead of full text. A wiki *page* is a markdown file. Don't conflate. See **[14_PODS.md](architecture-14_PODS)**.
 
 ---
 
 ## Where to go next
 
-You should now be able to read **[00_OVERVIEW](architecture/00_OVERVIEW)** without bouncing for vocabulary. After that, work through the architecture docs in order. Keep **[Glossary](GLOSSARY)** open in a tab.
+You should now be able to read **[00_OVERVIEW](architecture-00_OVERVIEW)** without bouncing for vocabulary. After that, work through the architecture docs in order. Keep **[Glossary](GLOSSARY)** open in a tab.
 
 ---
 _Source: [`docs/welcome/MENTAL_MODEL.md`](https://github.com/SemiSimpleMath/EmiOS-Beta/blob/release-v0.1/docs/welcome/MENTAL_MODEL.md) in the main repo. Manual edits to this wiki page are overwritten by the next sync._

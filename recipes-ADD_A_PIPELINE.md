@@ -2,9 +2,9 @@
 
 Pipelines are sequential step-based code that runs once when invoked. Use them for background data processing — daily insights, KG ingestion, entity card generation, belief synthesis, wiki refresh.
 
-If you need a *conversational* loop, write a manager instead. If you need *scheduling* on top of an existing pipeline, see [Add a routine](recipes/ADD_A_ROUTINE). If you want something fired by an event rather than a cadence, write an event handler — not a pipeline.
+If you need a *conversational* loop, write a manager instead. If you need *scheduling* on top of an existing pipeline, see [Add a routine](recipes-ADD_A_ROUTINE). If you want something fired by an event rather than a cadence, write an event handler — not a pipeline.
 
-Read [06_PIPELINES_AND_ROUTINES.md](architecture/06_PIPELINES_AND_ROUTINES) for the framework.
+Read [06_PIPELINES_AND_ROUTINES.md](architecture-06_PIPELINES_AND_ROUTINES) for the framework.
 
 ## File layout
 
@@ -115,7 +115,7 @@ Add an entry to `configs/routines.json` (or use the `/routines` admin UI):
 }
 ```
 
-See [Add a routine](recipes/ADD_A_ROUTINE) for the full menu of policies and runner types.
+See [Add a routine](recipes-ADD_A_ROUTINE) for the full menu of policies and runner types.
 
 ## Scope policy
 
@@ -137,7 +137,7 @@ Create `app/assistant/pipelines/my_pipeline_id/scope.json`:
 }
 ```
 
-The pipeline runner uses this to construct a ScopeContext for any agents the pipeline invokes. Same narrowing rule applies — see [15_EMI_TEAM_AND_SCOPE.md](architecture/15_EMI_TEAM_AND_SCOPE).
+The pipeline runner uses this to construct a ScopeContext for any agents the pipeline invokes. Same narrowing rule applies — see [15_EMI_TEAM_AND_SCOPE.md](architecture-15_EMI_TEAM_AND_SCOPE).
 
 ## Test it manually
 
@@ -156,7 +156,7 @@ Or trigger via the routines UI: open `/routines`, find your pipeline, click "Run
 
 ## Bucket-per-stage architecture (advanced)
 
-If your pipeline has multiple stages and you want each stage to operate independently with its own queue depth metric, look at how `kg_pipeline` is structured (see [09_KG_PIPELINE.md](architecture/09_KG_PIPELINE)). Each stage = one worker, one input bucket (table), one output bucket (table). Workers loop: claim from input → process → write to output. Flushable per-stage. This pattern scales to multi-worker per stage when needed.
+If your pipeline has multiple stages and you want each stage to operate independently with its own queue depth metric, look at how `kg_pipeline` is structured (see [09_KG_PIPELINE.md](architecture-09_KG_PIPELINE)). Each stage = one worker, one input bucket (table), one output bucket (table). Workers loop: claim from input → process → write to output. Flushable per-stage. This pattern scales to multi-worker per stage when needed.
 
 ## Common pitfalls
 
@@ -167,10 +167,10 @@ If your pipeline has multiple stages and you want each stage to operate independ
 
 ## See also
 
-- [06_PIPELINES_AND_ROUTINES.md](architecture/06_PIPELINES_AND_ROUTINES) — pipeline + routine framework
-- [09_KG_PIPELINE.md](architecture/09_KG_PIPELINE) — bucket-per-stage example
-- [Add a routine](recipes/ADD_A_ROUTINE) — scheduling your pipeline
-- [15_EMI_TEAM_AND_SCOPE.md](architecture/15_EMI_TEAM_AND_SCOPE) — scope policy details
+- [06_PIPELINES_AND_ROUTINES.md](architecture-06_PIPELINES_AND_ROUTINES) — pipeline + routine framework
+- [09_KG_PIPELINE.md](architecture-09_KG_PIPELINE) — bucket-per-stage example
+- [Add a routine](recipes-ADD_A_ROUTINE) — scheduling your pipeline
+- [15_EMI_TEAM_AND_SCOPE.md](architecture-15_EMI_TEAM_AND_SCOPE) — scope policy details
 
 ---
 _Source: [`docs/recipes/ADD_A_PIPELINE.md`](https://github.com/SemiSimpleMath/EmiOS-Beta/blob/release-v0.1/docs/recipes/ADD_A_PIPELINE.md) in the main repo. Manual edits to this wiki page are overwritten by the next sync._

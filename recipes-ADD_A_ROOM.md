@@ -6,7 +6,7 @@ A room is a scoped conversation channel — separate identity, separate permissi
 - You want a separate conversational context (a "Justin" room for a specific user with restricted access).
 - You're building a system-only channel (like `dayflow_orchestrator`).
 
-Read [03_ROOMS.md](architecture/03_ROOMS) and the contract spec at `app/assistant/rooms/ROOM_CONTRACT.md` first.
+Read [03_ROOMS.md](architecture-03_ROOMS) and the contract spec at `app/assistant/rooms/ROOM_CONTRACT.md` first.
 
 ## Directory layout
 
@@ -131,7 +131,7 @@ Rooms are per-transport, but the wiring lives outside the room directory:
 - **Slack rooms**: channel-to-room mapping in `configs/slack_room.json`.
 - **Telegram rooms**: chat-id-to-room mapping in the Telegram webhook handler.
 
-See [18_TRANSPORTS.md](architecture/18_TRANSPORTS) (when written) for the full per-transport wiring.
+See [18_TRANSPORTS.md](architecture-18_TRANSPORTS) (when written) for the full per-transport wiring.
 
 ## Test it
 
@@ -158,10 +158,10 @@ Then send a message at the new transport and confirm it lands in the room (check
 
 ## See also
 
-- [03_ROOMS.md](architecture/03_ROOMS) — the room contract
+- [03_ROOMS.md](architecture-03_ROOMS) — the room contract
 - `app/assistant/rooms/ROOM_CONTRACT.md` — the formal file spec
-- [18_TRANSPORTS.md](architecture/18_TRANSPORTS) — wiring rooms to transports
-- [Add a manager](recipes/ADD_A_MANAGER) — if you need a new room manager too
+- [18_TRANSPORTS.md](architecture-18_TRANSPORTS) — wiring rooms to transports
+- [Add a manager](recipes-ADD_A_MANAGER) — if you need a new room manager too
 
 ---
 _Source: [`docs/recipes/ADD_A_ROOM.md`](https://github.com/SemiSimpleMath/EmiOS-Beta/blob/release-v0.1/docs/recipes/ADD_A_ROOM.md) in the main repo. Manual edits to this wiki page are overwritten by the next sync._

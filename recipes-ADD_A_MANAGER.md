@@ -2,7 +2,7 @@
 
 You want a new orchestrator. Either fresh (rare) or — much more commonly — a new specialized manager **derived from emi_team**.
 
-Read [02_MANAGERS.md](architecture/02_MANAGERS) and [15_EMI_TEAM_AND_SCOPE.md](architecture/15_EMI_TEAM_AND_SCOPE) before writing one.
+Read [02_MANAGERS.md](architecture-02_MANAGERS) and [15_EMI_TEAM_AND_SCOPE.md](architecture-15_EMI_TEAM_AND_SCOPE) before writing one.
 
 ## Pick the path
 
@@ -10,7 +10,7 @@ Read [02_MANAGERS.md](architecture/02_MANAGERS) and [15_EMI_TEAM_AND_SCOPE.md](a
 |------|------------|
 | New room-driven flow | Create a `RoomManager`-class config; add a state_map of room agents. |
 | New general-purpose worker for a domain | **Derive from emi_team.** Reuse its delegator + summary; write your own planner + final_answer. |
-| New transactional / one-off pipeline | Don't write a manager. Write a **pipeline** ([Add a pipeline](recipes/ADD_A_PIPELINE)). |
+| New transactional / one-off pipeline | Don't write a manager. Write a **pipeline** ([Add a pipeline](recipes-ADD_A_PIPELINE)). |
 
 This recipe walks the **emi_team-derived** path because that's what 90% of new managers should be.
 
@@ -245,10 +245,10 @@ If a state_map references a missing agent or control node, the validator surface
 
 ## See also
 
-- [02_MANAGERS.md](architecture/02_MANAGERS) — the manager contract
-- [15_EMI_TEAM_AND_SCOPE.md](architecture/15_EMI_TEAM_AND_SCOPE) — derivation pattern + scope rules
-- [04_CONTROL_NODES.md](architecture/04_CONTROL_NODES) — what tool_caller does in your loop
-- [Add an agent](recipes/ADD_AN_AGENT) — the planner + final_answer details
+- [02_MANAGERS.md](architecture-02_MANAGERS) — the manager contract
+- [15_EMI_TEAM_AND_SCOPE.md](architecture-15_EMI_TEAM_AND_SCOPE) — derivation pattern + scope rules
+- [04_CONTROL_NODES.md](architecture-04_CONTROL_NODES) — what tool_caller does in your loop
+- [Add an agent](recipes-ADD_AN_AGENT) — the planner + final_answer details
 
 ---
 _Source: [`docs/recipes/ADD_A_MANAGER.md`](https://github.com/SemiSimpleMath/EmiOS-Beta/blob/release-v0.1/docs/recipes/ADD_A_MANAGER.md) in the main repo. Manual edits to this wiki page are overwritten by the next sync._

@@ -4,7 +4,7 @@ A nightly inference system that derives a living set of **user beliefs** — con
 
 The belief engine lives in a top-level `belief_engine/` package (not under `app/assistant/pipelines/`), reflecting its design as a system that is structurally independent of the rest of the memory stack — see `belief_engine/__init__.py:1`. It plugs into the standard pipeline runner only via thin adapters in `belief_engine/pipeline/routine_adapter.py`.
 
-> Cross-refs: pipeline + routine plumbing is documented in [06_PIPELINES_AND_ROUTINES.md](architecture/06_PIPELINES_AND_ROUTINES). The primary evidence source — daily insights — is described in [05_DAYFLOW.md](architecture/05_DAYFLOW).
+> Cross-refs: pipeline + routine plumbing is documented in [06_PIPELINES_AND_ROUTINES.md](architecture-06_PIPELINES_AND_ROUTINES). The primary evidence source — daily insights — is described in [05_DAYFLOW.md](architecture-05_DAYFLOW).
 
 ## 1. Why beliefs are domain-scoped
 
